@@ -1,0 +1,150 @@
+
+{% extends 'base.html' %}
+
+{% block title %}CareRecord | Home{% endblock %}
+
+{% block content %}
+
+<div class="row align-items-center g-4 py-4">
+
+    <div class="col-lg-7">
+
+        <span class="badge text-bg-primary-subtle text-primary mb-3">
+            Electronic Health Record prototype
+        </span>
+
+        <h1 class="display-5 fw-bold">
+            Patient information, organised for better care.
+        </h1>
+
+        <p class="lead text-secondary mt-3">
+            CareRecord is a simple electronic health record application
+            that helps doctors securely manage patient demographics,
+            medical history, medication, allergies and visit information
+            in one place.
+        </p>
+
+        <div class="d-flex gap-2 flex-wrap mt-4">
+
+            {% if session.get('doctor_id') %}
+
+                <a class="btn btn-primary btn-lg"
+                   href="{{ url_for('dashboard') }}">
+                    Go to patient dashboard
+                </a>
+
+                <a class="btn btn-outline-primary btn-lg"
+                   href="{{ url_for('about') }}">
+                    About EHR
+                </a>
+
+            {% else %}
+
+                <a class="btn btn-primary btn-lg"
+                   href="{{ url_for('login') }}">
+                    Doctor login
+                </a>
+
+                <a class="btn btn-outline-primary btn-lg"
+                   href="{{ url_for('register') }}">
+                    Create doctor account
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <p class="small muted mt-3">
+            Educational prototype only. Do not enter real patient information.
+        </p>
+
+    </div>
+
+    <div class="col-lg-5">
+
+        <div class="card p-4">
+
+            <div class="d-flex align-items-center gap-3 mb-3">
+
+                <div class="brand-mark fs-4">CR</div>
+
+                <div>
+                    <h5 class="mb-0">CareRecord EHR</h5>
+                    <small class="text-secondary">Doctor workspace</small>
+                </div>
+
+            </div>
+
+            <div class="p-3 rounded-3 mb-2"
+                 style="background:#eef5ff">
+
+                <div class="small text-secondary">
+                    Patient records
+                </div>
+
+                <div class="fs-4 fw-bold">
+                    One organised workspace
+                </div>
+
+            </div>
+
+            <div class="row g-2">
+
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="fw-semibold">Patient history</div>
+                        <small class="text-secondary">Medical notes</small>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="fw-semibold">Visit details</div>
+                        <small class="text-secondary">Dates and vitals</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="small muted mt-3 mb-0">
+                A student project demonstrating core EHR workflows.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row g-3 mt-2">
+
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h5>Patient overview</h5>
+            <p class="text-secondary mb-0">
+                Review demographics and relevant patient information.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h5>Medical record management</h5>
+            <p class="text-secondary mb-0">
+                Create, view, update and delete patient records.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h5>Doctor-specific access</h5>
+            <p class="text-secondary mb-0">
+                Each doctor sees only records linked to their account.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

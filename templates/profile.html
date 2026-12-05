@@ -1,0 +1,148 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | CareRecord{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-9">
+
+        <div class="card p-4 p-lg-5">
+
+            <div class="mb-4">
+
+                <span class="badge text-bg-primary-subtle text-primary mb-2">
+                    Doctor account
+                </span>
+
+                <h2 class="fw-bold">My Profile</h2>
+
+                <p class="text-secondary">
+                    View and update your personal and professional information.
+                </p>
+
+            </div>
+
+            <form method="POST">
+
+                <h5 class="mb-3">Personal Information</h5>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Full Name</label>
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        class="form-control"
+                        value="{{ doctor['full_name'] }}"
+                        required
+                    >
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Username</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            value="{{ doctor['username'] }}"
+                            readonly
+                        >
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Email Address</label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            value="{{ doctor['email'] }}"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        class="form-control"
+                        placeholder="Enter your phone number"
+                        value="{{ doctor['phone'] or '' }}"
+                    >
+
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">Professional Information</h5>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Specialization</label>
+
+                    <input
+                        type="text"
+                        name="specialization"
+                        class="form-control"
+                        placeholder="e.g. General Medicine"
+                        value="{{ doctor['specialization'] or '' }}"
+                    >
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">Department</label>
+
+                    <input
+                        type="text"
+                        name="department"
+                        class="form-control"
+                        placeholder="e.g. Internal Medicine"
+                        value="{{ doctor['department'] or '' }}"
+                    >
+
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Save Profile
+                    </button>
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Back to Patients
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
