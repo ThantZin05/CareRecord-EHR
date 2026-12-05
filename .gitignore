@@ -6,3 +6,9 @@ instance/*.db
 static/uploads/*
 !static/uploads/.gitkeep
 .env
+
+# Personal project notes
+PRESENTATION_GUIDE.md
+REPORT_OUTLINE.md
+SUS_SURVEY.md
+ILEARN_SUBMISSION_MAP.md
