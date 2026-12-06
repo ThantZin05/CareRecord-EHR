@@ -11,6 +11,7 @@ A small educational EHR web application built with Python, Flask, SQLite, HTML5,
 - Doctor login with username or email and securely hashed passwords.
 - Password reset flow with expiring reset links.
 - Doctor dashboard showing only the doctor's own patients.
+- Doctor profile management with editable full name, phone number, specialization and department. Username and email are displayed as read-only account information.
 - Patient CRUD: create, list, view, update and delete.
 - Patient demographics, contact details, blood group, weight, height, allergies, medication, medical history, immunisation checkbox and smoking-status radio buttons.
 - Date of birth input and Flatpickr date picker for the last-visit date.
@@ -83,6 +84,7 @@ python app.py
 | `/about` | EHR information and scope |
 | `/register` | Doctor registration |
 | `/login` | Doctor login |
+| `/profile` | View and update the logged-in doctor's profile |
 | `/forgot-password` | Request password reset |
 | `/dashboard` | Logged-in doctor's patient list |
 | `/patients/new` | Create patient record |
@@ -92,10 +94,14 @@ python app.py
 
 ## 6. Database design
 
-- `doctors`: account details, password hash, email verification token and password-reset token/expiry.
-- `patients`: patient demographics and clinical fields; `doctor_id` is a foreign key to `doctors.id`.
+- `doctors`: Stores doctor account information, including full name, username, email, password hash, phone number, specialization, department, email verification 
+status and password-reset tokens.
 
-Every patient list, view, update and delete query checks both the patient ID and the logged-in `doctor_id`. This is the basic ownership rule that keeps doctors' records separated in this prototype.
+- `patients`: Stores patient demographics and clinical information, including contact details, medical history, medication, allergies and vital information. 
+The `doctor_id` field is a foreign key referencing `doctors.id`.
+
+Every patient list, view, update and delete query checks both the patient ID and the logged-in `doctor_id`. This is the basic ownership rule that keeps doctors' 
+records separated in this prototype.
 
 ## 7. Files
 
